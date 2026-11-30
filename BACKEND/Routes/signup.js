@@ -51,7 +51,7 @@ const sendVerificationEmail = async (user) => {
 
   // Send email using Resend
   const { data, error } = await resend.emails.send({
-    from: "EcoConscious <onboarding@resend.dev>",
+    from: "EcoConscious <noreply@ecoconscious.online>",
     to: [user.email],
     subject: "Verify your EcoConscious account",
 
