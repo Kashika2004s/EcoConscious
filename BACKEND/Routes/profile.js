@@ -17,10 +17,11 @@ router.get("/", authenticateToken, async (req, res) => {
 
   try {
     const [users] = await db.execute(
-      `SELECT userId, username, email, first_name, last_name, phoneNumber, street, city, state_zip, created_at, isVerified
-       FROM users 
-       WHERE userId = ?`, // ✅ FIXED: was `userid`
-      [userId]
+      `SELECT userid, username, email, first_name, last_name,
+   phoneNumber, street, city, state_zip, isVerified
+   FROM users
+   WHERE userid = ?`,
+      [userId],
     );
 
     console.log("📦 Fetched user:", users);
@@ -32,7 +33,9 @@ router.get("/", authenticateToken, async (req, res) => {
     res.status(200).json({ user: users[0] });
   } catch (error) {
     console.error("❌ DB Error in /api/profile:", error.message);
-    res.status(500).json({ message: "Internal Server Error", error: error.message });
+    res
+      .status(500)
+      .json({ message: "Internal Server Error", error: error.message });
   }
 });
 

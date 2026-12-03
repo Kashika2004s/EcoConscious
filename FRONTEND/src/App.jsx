@@ -19,7 +19,7 @@ import SearchResults from "./Components/SearchResults";
 import Alternative from "./Components/Alternative";
 function PrivateRoute({ element }) {
   const token = localStorage.getItem("token");
-  console.log("PrivateRoute Token:", token); // Debugging
+  // console.log("PrivateRoute Token:", token); // Debugging
 
   return token ? element : <Navigate to="/login" replace />;
 }
