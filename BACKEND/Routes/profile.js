@@ -17,12 +17,22 @@ router.get("/", authenticateToken, async (req, res) => {
 
   try {
     const [users] = await db.execute(
-      `SELECT userid, username, email, first_name, last_name,
-   phoneNumber, street, city, state_zip, isVerified
+  `SELECT
+      userid,
+      username,
+      email,
+      first_name,
+      last_name,
+      phoneNumber,
+      street,
+      city,
+      state_zip,
+      created_at,
+      isVerified
    FROM users
    WHERE userid = ?`,
-      [userId],
-    );
+  [userId]
+);
 
     console.log("📦 Fetched user:", users);
 
