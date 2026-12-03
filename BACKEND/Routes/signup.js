@@ -152,19 +152,20 @@ router.post("/", validateSignup, hashPassword, async (req, res) => {
     // Insert new user
     const insertQuery = `
       INSERT INTO users (
-        username,
-        first_name,
-        last_name,
-        email,
-        password,
-        phoneNumber,
-        street,
-        city,
-        state_zip,
-        verification_token,
-        isVerified
-      )
-      VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, NULL, 0)
+    username,
+    first_name,
+    last_name,
+    email,
+    password,
+    phoneNumber,
+    street,
+    city,
+    state_zip,
+    verification_token,
+    isVerified,
+    created_at
+)
+VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, NULL, 0, NOW())
     `;
 
     const [result] = await db.execute(insertQuery, [
