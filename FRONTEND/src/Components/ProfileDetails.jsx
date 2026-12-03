@@ -185,7 +185,9 @@ const ProfileDetails = () => {
         <div style={styles.detailGroup}>
           <span style={styles.label}>Created At</span>
           <span style={styles.value}>
-            {new Date(profile.created_at).toLocaleString()}
+            {profile.created_at
+  ? new Date(profile.created_at).toLocaleDateString("en-IN")
+  : "Not available"}
           </span>
         </div>
 
