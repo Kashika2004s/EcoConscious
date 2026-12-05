@@ -79,17 +79,17 @@ const SignUp_Login = () => {
       textAlign: "center",
     },
     signupBox: {
-      backgroundImage:
-        'url("https://th.bing.com/th/id/OIP.R6RJRL-qjPMgAizSTVRwowHaG2?w=535&h=495&rs=1&pid=ImgDetMain")', // Replace with your image URL
-      backgroundSize: "cover",
-      backgroundPosition: "center",
-      color: "white",
-      padding: "60px",
-      display: "flex",
-      flexDirection: "column",
-      justifyContent: "center",
-      position: "relative",
-    },
+  backgroundImage: 'url("/Public/images/background_img.png")',
+  backgroundSize: "cover",
+  backgroundPosition: "center",
+  backgroundRepeat: "no-repeat",
+  color: "white",
+  padding: "60px",
+  display: "flex",
+  flexDirection: "column",
+  justifyContent: "center",
+  position: "relative",
+},
     overlay: {
       position: "absolute",
       top: 0,
