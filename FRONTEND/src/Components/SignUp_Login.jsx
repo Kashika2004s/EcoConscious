@@ -79,7 +79,7 @@ const SignUp_Login = () => {
       textAlign: "center",
     },
     signupBox: {
-  backgroundImage: 'url("/Public/images/background_img.png")',
+  backgroundImage: 'url("/images/background_img.png")',
   backgroundSize: "cover",
   backgroundPosition: "center",
   backgroundRepeat: "no-repeat",
